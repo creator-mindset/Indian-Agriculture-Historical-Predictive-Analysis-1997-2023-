@@ -112,11 +112,7 @@ Python and Pandas were used to explore agricultural production patterns and anal
 
 ### Analysis Performed
 
-- State-wise and district-wise agricultural analysis.
-- Examination of cultivated area and production.
-- Yield validation analysis.
-- Identification of comparatively lower-production states.
-- Preparation of analytical features for predictive modeling.
+- Three States with lowest productions in tonnes are Chandigarh(3977.240 Tonnes),The Dadra & Nagar Haveli and Daman and Diu(12620.833 Tonnes) and Mizoram(16507.424 Tonnes).
 
 ### Yield Validation Results
 
@@ -156,15 +152,17 @@ A Random Forest Regressor from Scikit-learn was implemented to estimate agricult
 8. Aggregated predicted production by State.
 9. Identified the three states with the lowest aggregated predicted production.
 
+### Predictive Analysis Performed
+- Three predicted States with lowest productions in tonnes by Random Forest Regressor are The Dadra & Nagar Haveli and Daman and Diu ( 75371.674 Tonnes),Chandigarh (95976.008 Tonnes) and Ladakh (97411.290 Tonnes).
 ---
 
 ## 📈 Phase 5: Interactive Tableau Dashboard Development
 
 Two interactive dashboards were developed to present historical agricultural analysis and district-level performance.
 
-### Dashboard 1: Indian Agriculture – Executive Overview
+### Dashboard 1:  Executive Overview
 
-**Key Performance Indicators**
+**KPIs**
 
 1. Total Agricultural Production
 2. Cumulative Annual Cultivated Area
@@ -176,9 +174,7 @@ Two interactive dashboards were developed to present historical agricultural ana
 
 - Annual Agricultural Production Trend.
 - Top 10 States by Cumulative Production.
-- Top 10 Districts by Cumulative Production.
-- State-wise Agricultural Production Map.
-- Cultivated Area vs Agricultural Production Scatter Plot.
+- State-wise Production Map.
 
 **Interactive Features**
 
@@ -189,8 +185,8 @@ Two interactive dashboards were developed to present historical agricultural ana
 - Interactive visualizations.
 - Dashboard navigation.
 
-### Dashboard 2: District-Level Agriculture Analysis
-
+### Dashboard 2: District-Level Analysis
+![District-Level Analysis Dashboard](District-Level%20Analysis.png)
 **Visualizations**
 
 - Top 10 Districts by Agricultural Production.
@@ -215,7 +211,7 @@ Two interactive dashboards were developed to present historical agricultural ana
 - Applied Random Forest Regression for production estimation.
 - Analyzed agricultural performance at state and district levels.
 - Developed two interactive Tableau dashboards.
-- Integrated topic research, data preparation, predictive modeling, and business intelligence into one analytical project.
+- Integrated topic research, data preparation, predictive modeling, and problem solving intelligence into an analytical project.
 
 ---
 
