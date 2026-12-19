@@ -1,88 +1,170 @@
-# 🌾 Indian Agriculture: Historical & Predictive Analysis (1997–2023)
+# 🌾 Indian Agriculture: Google Trends-Based Topic Discovery, Historical & Predictive Analysis (1997–2023)
 
 ## 📌 Project Overview
 
-This project focuses on analyzing Indian agricultural data to uncover historical production patterns, evaluate agricultural yield performance, and explore production estimation using Machine Learning.
+This project explores Indian agricultural data through an end-to-end Data Analytics and Machine Learning workflow, beginning with Google Trends-based topic discovery and progressing towards historical analysis, predictive modeling, and interactive dashboard development.
 
-The project follows an end-to-end data analytics workflow, starting with data preparation and transformation using **Microsoft Power Query**, followed by Exploratory Data Analysis (EDA) and Machine Learning using **Python**, and concluding with interactive data visualization and dashboard development using **Tableau**.
+The project initially used **Google Trends** to compare public search interest across three potential topics: Crop Production, Road Accidents, and Air Quality. Based on the comparative analysis, Crop Production recorded the highest average search-interest score among the selected topics, leading to the selection of Indian Agriculture for detailed analysis.
 
-The objective is to transform raw agricultural data into meaningful insights that help understand state-wise and district-wise agricultural performance across India.
+The selected agricultural domain was then explored using historical datasets, Microsoft Power Query, Python, Random Forest Regression, and Tableau.
+
+The primary objective is to understand historical agricultural production patterns, examine state-wise and district-wise performance, validate yield data, and estimate agricultural production using Machine Learning.
+
+---
 
 ## 🎯 Project Objectives
 
-- Analyze historical agricultural production across Indian states and districts.
+- Identify a suitable analytical topic using Google Trends.
+- Compare weekly search-interest patterns across multiple topics.
+- Analyze historical Indian agricultural production.
 - Examine the relationship between cultivated area and agricultural production.
-- Evaluate yield consistency using calculated yield validation.
-- Identify high-performing and low-performing states and districts.
-- Apply Random Forest Regression to estimate agricultural production.
-- Develop interactive Tableau dashboards for data exploration and decision-making.
+- Validate reported agricultural yield against calculated yield.
+- Apply Random Forest Regression for production estimation.
+- Identify state-wise and district-wise production patterns.
+- Build interactive Tableau dashboards for analytical storytelling.
+
+---
+
+## 🔍 Phase 1: Google Trends – Topic Discovery & Trend Analysis
+
+Google Trends was used as the initial research tool to identify and compare potential project topics based on public search interest in India.
+
+### Topics Compared
+
+1. Crop Production
+2. Road Accidents
+3. Air Quality
+
+### Comparative Results
+
+| Topic | Average Search Interest |
+|---|---:|
+| Crop Production | 44.29 |
+| Road Accidents | 42.33 |
+| Air Quality | 12.25 |
+
+### Key Findings
+
+- Crop Production recorded the highest average Google Trends interest score among the three selected topics.
+- Road Accidents recorded the second-highest average score.
+- Air Quality recorded comparatively lower average search interest.
+- Crop Production was selected as the primary domain for further historical and predictive analysis.
+
+### Trend Analysis
+
+- Analyzed weekly Google Trends search-interest data for India.
+- Compared search-interest patterns across the selected topics.
+- Examined variations in public search interest over time.
+- Used comparative results to support the selection of the agricultural domain.
+
+**Data Period:** 7 November 2021 – 8 November 2026
+
+**Important:** Google Trends scores represent normalized relative search interest on a scale of 0–100, not absolute search volumes.
+
+---
 
 ## 🛠️ Tools & Technologies
 
-| Tool | Purpose |
+| Tool | Application |
 |---|---|
-| Microsoft Excel | Initial data handling |
-| Power Query | Data cleaning and transformation |
-| Python | Data analysis and predictive modeling |
+| Google Trends | Topic discovery and search-interest analysis |
+| Microsoft Excel | Data handling and topic comparison |
+| Power Query | Data cleaning, transformation and yield validation |
+| Python | Exploratory Data Analysis |
 | Pandas | Data manipulation and analysis |
 | Scikit-learn | Random Forest Regression |
-| Tableau Desktop | Interactive dashboards and visualizations |
+| Tableau Desktop | Interactive dashboards |
 | Google Colab | Python development environment |
 
-## 🔄 Project Workflow
+---
 
-### 1. Data Preparation & Transformation – Power Query
+## 🔄 Phase 2: Data Preparation & Transformation – Power Query
 
-Power Query was used to prepare and transform the agricultural dataset before performing analysis.
+Power Query was used to clean, structure, and transform the historical agricultural dataset.
 
-Key activities included:
-- Structuring agricultural records.
-- Preparing State, District and Financial Year fields.
-- Working with cultivated area and production variables.
+### Key Activities
+
+- Data cleaning and transformation.
+- Structuring State, District, and Financial Year fields.
+- Preparing cultivated area and production variables.
 - Calculating agricultural yield.
-- Comparing reported yield with calculated yield.
-- Creating a yield validation status for data quality assessment.
+- Comparing calculated yield with reported yield.
+- Creating a yield validation status to identify inconsistencies.
 
-The transformed dataset contains **16,234 records and 8 analytical fields**.
+### Dataset Fields
 
-### 2. Exploratory Data Analysis – Python
+| Field | Description |
+|---|---|
+| State | State or Union Territory |
+| District | District name |
+| Financial_Year | Agricultural financial year |
+| Area_Hectares | Cultivated area |
+| Production_Tonnes | Agricultural production |
+| Yield_Tonnes_Per_Hectare | Reported yield |
+| Calculated_Yield | Calculated agricultural yield |
+| Yield_Check | Yield validation status |
 
-Python and Pandas were used to explore agricultural production patterns and validate the transformed dataset.
+---
 
-Analysis included:
-- Identifying states with comparatively lower average agricultural production.
-- Examining yield validation results.
-- Comparing actual and predicted state-level production estimates.
+## 📊 Phase 3: Exploratory Data Analysis – Python
 
-**Yield Validation Results:**
-- Match: 99.40%
-- Review: 0.57%
-- Not Checkable: 0.04%
+Python and Pandas were used to explore agricultural production patterns and analyze yield validation results.
 
-### 3. Predictive Analysis – Random Forest Regression
+### Analysis Performed
 
-A Random Forest Regressor from Scikit-learn was implemented to estimate agricultural production.
+- State-wise and district-wise agricultural analysis.
+- Examination of cultivated area and production.
+- Yield validation analysis.
+- Identification of comparatively lower-production states.
+- Preparation of analytical features for predictive modeling.
 
-**Model Configuration:**
-- Algorithm: Random Forest Regression
-- Number of Estimators: 100
-- Target Variable: Production_Tonnes
-- Input Features: State and Area_Hectares
-- Categorical Encoding: One-Hot Encoding
-- Train-Test Split: 80:20
-- Random State: 42
+### Yield Validation Results
 
-The model was trained using state-level categorical information and cultivated area to estimate agricultural production.
+| Validation Status | Percentage |
+|---|---:|
+| Match | 99.40% |
+| Review | 0.57% |
+| Not Checkable | 0.04% |
 
-The predicted production values were subsequently aggregated by state to examine states with comparatively lower predicted production.
+---
 
-### 4. Interactive Dashboard Development – Tableau
+## 🤖 Phase 4: Predictive Analysis – Random Forest Regression
 
-Two interactive Tableau dashboards were developed to communicate the analytical findings.
+A Random Forest Regressor from Scikit-learn was implemented to estimate agricultural production using state-level information and cultivated area.
 
-#### Dashboard 1: Indian Agriculture – Executive Overview
+### Model Configuration
 
-The Executive Overview dashboard includes five major KPIs:
+| Parameter | Configuration |
+|---|---|
+| Algorithm | Random Forest Regressor |
+| Target Variable | Production_Tonnes |
+| Input Features | State, Area_Hectares |
+| Categorical Encoding | One-Hot Encoding |
+| Number of Estimators | 100 |
+| Train-Test Split | 80:20 |
+| Random State | 42 |
+
+### Modeling Workflow
+
+1. Selected State, Area_Hectares, and Production_Tonnes.
+2. Removed records containing missing values.
+3. Applied One-Hot Encoding to the State variable.
+4. Separated independent and target variables.
+5. Split the dataset into training and testing subsets.
+6. Trained the Random Forest Regressor.
+7. Generated predicted production estimates.
+8. Aggregated predicted production by State.
+9. Identified the three states with the lowest aggregated predicted production.
+
+---
+
+## 📈 Phase 5: Interactive Tableau Dashboard Development
+
+Two interactive dashboards were developed to present historical agricultural analysis and district-level performance.
+
+### Dashboard 1: Indian Agriculture – Executive Overview
+
+**Key Performance Indicators**
 
 1. Total Agricultural Production
 2. Cumulative Annual Cultivated Area
@@ -90,77 +172,61 @@ The Executive Overview dashboard includes five major KPIs:
 4. States & UTs Covered
 5. Districts Covered
 
-**Visualizations:**
-- Year-wise Agricultural Production Trend
-- Top 10 States by Agricultural Production
-- Top 10 Districts by Agricultural Production
-- State-wise Agricultural Production Map
-- Cultivated Area vs Agricultural Production Scatter Plot
+**Visualizations**
 
-**Interactive Features:**
-- Financial Year filter
-- State-wise geographical analysis
-- Interactive map tooltips
-- Production share analysis
-- Dashboard navigation
+- Annual Agricultural Production Trend.
+- Top 10 States by Cumulative Production.
+- Top 10 Districts by Cumulative Production.
+- State-wise Agricultural Production Map.
+- Cultivated Area vs Agricultural Production Scatter Plot.
 
-#### Dashboard 2: District-Level Agriculture Analysis
+**Interactive Features**
 
-This dashboard focuses on district-level agricultural performance.
+- Financial Year filter.
+- State-wise geographical exploration.
+- Dynamic map tooltips.
+- Production Share Percentage.
+- Interactive visualizations.
+- Dashboard navigation.
 
-**Visualizations:**
-- Top 10 Districts by Agricultural Production
-- District-wise Cultivated Area vs Production Scatter Plot
+### Dashboard 2: District-Level Agriculture Analysis
 
-**Interactive Features:**
-- State selection filter
-- Financial Year selection filter
-- Context filters for dynamic district ranking
-- Dashboard filter actions
-- Interactive chart selection
-- Navigation between dashboards
+**Visualizations**
 
-## 📊 Key Analytical Areas
+- Top 10 Districts by Agricultural Production.
+- District-wise Cultivated Area vs Agricultural Production Scatter Plot.
 
-- Historical agricultural production patterns.
-- State-wise and district-wise production comparison.
-- Cultivated area and production relationships.
-- Agricultural yield validation.
-- Machine Learning-based production estimation.
-- Interactive geographical analysis.
+**Interactive Features**
 
-## 📁 Dataset Information
-
-The transformed dataset contains the following fields:
-
-| Column | Description |
-|---|---|
-| State | Indian state or union territory |
-| District | District name |
-| Financial_Year | Agricultural financial year |
-| Area_Hectares | Cultivated area |
-| Production_Tonnes | Agricultural production |
-| Yield_Tonnes_Per_Hectare | Reported yield |
-| Calculated_Yield | Calculated yield |
-| Yield_Check | Yield validation status |
-
-## 🚀 Project Outcomes
-
-- Prepared and transformed a 16,234-record agricultural dataset.
-- Performed exploratory analysis of state-wise agricultural performance.
-- Implemented a Random Forest Regression model for production estimation.
-- Developed two interactive Tableau dashboards.
-- Created geographical and district-level comparisons.
-- Integrated data preparation, analytical modeling and business intelligence into one workflow.
-
-## 💡 Conclusion
-
-This project demonstrates an end-to-end approach to agricultural data analytics by combining data transformation, exploratory analysis, Machine Learning and interactive business intelligence.
-
-It highlights how data analytics tools can be used together to understand historical agricultural performance, examine production patterns and generate model-based production estimates.
-
-The project also demonstrates practical skills in data preparation, statistical exploration, predictive modeling, dashboard development and analytical storytelling.
+- State selection filter.
+- Financial Year selection filter.
+- Context filters for dynamic district ranking.
+- Interactive chart filtering.
+- Dashboard navigation.
 
 ---
 
-**Developed as an end-to-end Data Analytics & Machine Learning project.**
+## 💡 Key Project Outcomes
+
+- Used Google Trends to compare three potential project domains and select Crop Production based on comparative search interest.
+- Performed weekly search-interest trend analysis.
+- Transformed historical agricultural data using Power Query.
+- Conducted exploratory analysis using Python and Pandas.
+- Applied Random Forest Regression for production estimation.
+- Analyzed agricultural performance at state and district levels.
+- Developed two interactive Tableau dashboards.
+- Integrated topic research, data preparation, predictive modeling, and business intelligence into one analytical project.
+
+---
+
+## 🏁 Conclusion
+
+This project demonstrates an end-to-end approach to data analytics, starting with Google Trends-based topic discovery and progressing through historical agricultural analysis, predictive modeling, and interactive business intelligence.
+
+By combining Google Trends, Power Query, Python, Machine Learning, and Tableau, the project demonstrates how multiple analytical tools can work together to transform raw data into structured insights and interactive visualizations.
+
+The project highlights practical skills in trend analysis, data preparation, exploratory analysis, predictive modeling, geographical analysis, and dashboard development.
+
+---
+
+**Project Focus:** Google Trends | Data Analytics | Machine Learning | Agricultural Intelligence | Tableau Visualization
