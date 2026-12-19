@@ -1,5 +1,5 @@
 # 🌾 Indian Agriculture: Google Trends-Based Topic Discovery, Historical & Predictive Analysis (1997–2023)
-
+![Screenshot](Screenshot%202026-12-20%20015902.png)
 ## 📌 Project Overview
 
 This project explores Indian agricultural data through an end-to-end Data Analytics and Machine Learning workflow, beginning with Google Trends-based topic discovery and progressing towards historical analysis, predictive modeling, and interactive dashboard development.
@@ -77,8 +77,29 @@ Google Trends was used as the initial research tool to identify and compare pote
 | Google Colab | Python development environment |
 
 ---
+## 🗂️ Phase 2: Data Sources & Collection
 
-## 🔄 Phase 2: Data Preparation & Transformation – Power Query
+### 1. Agricultural Dataset – Government of India
+
+**Primary Source:** Directorate of Economics & Statistics (DES), Ministry of Agriculture & Farmers Welfare, Government of India.
+
+- **[DES – Area, Production & Yield (APY) Query Report](https://data.desagri.gov.in/website/apy-query-report-web)**
+- **[Data.gov.in – District-wise, Season-wise Crop Production Statistics from 1997](https://data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997)**
+
+The agricultural dataset contains historical, district-level information on area, production, and yield.
+
+The data was used to examine agricultural performance across Indian states and districts over multiple financial years.
+
+### 2. Google Trends Dataset
+
+**Source:** Google Trends
+
+- **[Google Trends – Explore Search Interest](https://trends.google.com/trends/)**
+
+Google Trends data was used to compare the relative search interest of Crop Production, Road Accidents, and Air Quality in India.
+
+The comparison helped identify Crop Production as the selected domain for the detailed agricultural analytics project.
+## 🔄 Phase 3: Data Preparation & Transformation – Power Query
 
 Power Query was used to clean, structure, and transform the historical agricultural dataset.
 
@@ -106,7 +127,7 @@ Power Query was used to clean, structure, and transform the historical agricultu
 
 ---
 
-## 📊 Phase 3: Exploratory Data Analysis – Python
+## 📊 Phase 4: Exploratory Data Analysis – Python
 
 Python and Pandas were used to explore agricultural production patterns and analyze yield validation results.
 
@@ -124,7 +145,7 @@ Python and Pandas were used to explore agricultural production patterns and anal
 
 ---
 
-## 🤖 Phase 4: Predictive Analysis – Random Forest Regression
+## 🤖 Phase 5: Predictive Analysis – Random Forest Regression
 
 A Random Forest Regressor from Scikit-learn was implemented to estimate agricultural production using state-level information and cultivated area.
 
@@ -156,7 +177,7 @@ A Random Forest Regressor from Scikit-learn was implemented to estimate agricult
 - Three predicted States with lowest productions in tonnes by Random Forest Regressor are The Dadra & Nagar Haveli and Daman and Diu ( 75371.674 Tonnes),Chandigarh (95976.008 Tonnes) and Ladakh (97411.290 Tonnes).
 ---
 
-## 📈 Phase 5: Interactive Tableau Dashboard Development
+## 📈 Phase 6: Interactive Tableau Dashboard Development
 
 Two interactive dashboards were developed to present historical agricultural analysis and district-level performance.
 
