@@ -161,7 +161,7 @@ A Random Forest Regressor from Scikit-learn was implemented to estimate agricult
 Two interactive dashboards were developed to present historical agricultural analysis and district-level performance.
 
 ### Dashboard 1:  Executive Overview
-
+![Executive Overview Dashboard](Executive%20Overview.png)
 **KPIs**
 
 1. Total Agricultural Production
